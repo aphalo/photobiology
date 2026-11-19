@@ -15,6 +15,7 @@ consistency.
 * Fix bug: Sampling systematically at equal steps with `pull_sample()` failed
 to pull the expected number of members in the case of spectra stored in long
 form.
+* Fix bug: Bad naming of column in illuminance.source_mspct().
 
 # photobiology 0.14.3
 

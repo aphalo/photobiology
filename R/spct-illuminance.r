@@ -1,7 +1,7 @@
 
 # illuminace --------------------------------------------------------------
 
-#' Irradiance
+#' Illuminance
 #'
 #' Computes illuminance (lux), or the luminous flux incident on a surface, from
 #' spectral irradiance stored in a \code{source_spct} object.
@@ -36,6 +36,7 @@
 #' @export
 #' @examples
 #' illuminance(sun.spct)
+#' illuminance(sun_evening.spct)
 #' illuminance(sun.daily.spct)
 #' illuminance(sun.daily.spct, scale.factor = "exposure")
 #' illuminance(sun.daily.spct, scale.factor = 1e-3)
@@ -101,19 +102,23 @@ illuminance.source_spct <-
 
     data.time.unit <- getTimeUnit(spct, force.duration = TRUE)
 
-    value.name <- "Ev[lx]"
-    if (data.time.unit != "second" & is.numeric(scale.factor)) {
-      spct <- convertTimeUnit(spct, time.unit = "second")
-      if (scale.factor == 1) {
-        unit.attr <- "mean illuminance [lx];"
+    if (is.numeric(scale.factor)) {
+      value.unit <- switch(as.character(log10(scale.factor)),
+                           "-6" = "[Mlx]",
+                           "-3" = "[klx]",
+                           "0" = "[lx]",
+                           "3" = "[mlx]",
+                           "[k * lx]")
+      value.name <- paste0("Ev ", value.unit)
+      if (data.time.unit != "second") {
+        spct <- convertTimeUnit(spct, time.unit = "second")
+        unit.attr <- paste0("mean illuminance ", value.unit)
       } else {
-        unit.attr <- "scaled mean illuminance [lx];"
+        unit.attr <- paste0("illuminance ", value.unit)
       }
-    } else if (is.numeric(scale.factor)) {
-      unit.attr <- "scaled illuminance [lx];"
     } else if (is.character(scale.factor) && scale.factor == "exposure") {
-      value.name <- "Hv[lx]"
-      unit.attr <- "luminous exposure [lx];"
+      value.name <- "Hv [lx]"
+      unit.attr <-  paste0("luminous exposure [lx]")
       scale.factor <- 1
     }
 
@@ -171,6 +176,18 @@ illuminance.source_mspct <-
 
     spct <- subset2mspct(spct) # expand long form spectra within collection
 
+    if (is.numeric(scale.factor)) {
+      value.unit <- switch(as.character(log10(scale.factor)),
+                           "-6" = "[Mlx]",
+                           "-3" = "[klx]",
+                           "0" = "[lx]",
+                           "3" = "[mlx]",
+                           "[k * lx]")
+      value.name <- paste0("Ev ", value.unit)
+    } else if (is.character(scale.factor) && scale.factor == "exposure") {
+      value.name <- "Hv [lx]"
+    }
+
     z <-
       msdply(
         mspct = spct,
@@ -180,7 +197,7 @@ illuminance.source_mspct <-
         allow.scaled = allow.scaled,
         naming = naming,
         idx = idx,
-        col.names = "illuminace",
+        col.names = value.name,
         .parallel = .parallel,
         .paropts = .paropts
       )
