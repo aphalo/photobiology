@@ -599,11 +599,12 @@ print.summary_generic_spct <- function(x, ..., attr.simplify = TRUE) {
   if (is_normalized(x)) {
     norm <- getNormalized(x)
     normalization <- getNormalization(x)
-    if (!is.list(normalization[[1]])) {
+    if (!is.list(normalization[[1]]) || "norm.type" %in% names(normalization)) {
       normalization <- list(Spct = normalization)
     }
     for (name in names(normalization)) {
-      if (!anyNA(normalization[[name]][["norm.wl"]]) &&
+      if (length(normalization[[name]][["norm.type"]]) &&
+          !anyNA(normalization[[name]][["norm.wl"]]) &&
           !anyNA(normalization[[name]][["norm.cols"]]) &&
           !anyNA(normalization[[name]][["norm.type"]])) {
         if (normalization[[name]][["norm.type"]][1] == "wavelength" ||

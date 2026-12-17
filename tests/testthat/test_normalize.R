@@ -337,8 +337,8 @@ test_that("normalize response_spct", {
 
   expect_equal(normalize(my.spct, norm = "skip"), my.spct)
   expect_equal(normalize(my.spct, norm = "update"), my.spct)
-  # expect_equal(normalize(my_norm_qmax.spct, norm = "update"),
-  #              my_norm_max.spct)
+  expect_equal(normalize(my_norm_qmax.spct, norm = "update"),
+               my_norm_qmax.spct)
   # expect_equal(normalize(my_norm_emax.spct, norm = "update"),
   #              normalize(my_norm_qmax.spct, norm = "update"))
   expect_equal(normalize(my_norm_qmax.spct, norm = "update"),
@@ -349,8 +349,6 @@ test_that("normalize response_spct", {
                getNormalization(my_norm_qmax.spct)[["norm.wl"]])
   expect_equal(getNormalized(my_norm_qmax.spct),
                getNormalized(my_norm_qumax.spct))
-  # expect_equal(getNormalization(my_norm_qmax.spct),
-  #              getNormalization(my_norm_qumax.spct))
   expect_true(all(is.na(unlist(getNormalization(my.spct)))))
   expect_false(all(is.na(unlist(getNormalization(my_norm_max.spct)))))
   expect_equal(getNormalization(my_norm_max.spct)[["norm.type"]], "max")

@@ -878,7 +878,8 @@ getNormalization <- function(x) {
     if (is_normalized(x)) {
       # attribute in use >= 0.10.8
       normalization.list <- attr(x, "normalization", exact = TRUE)
-      if (is.list(normalization.list)) {
+      if (is.list(normalization.list) &&
+          "norm.type" %in% names(normalization.list)) {
         if (getMultipleWl(x) == 1L) {
           # check validity
           if (!exists("norm.range", normalization.list) &&

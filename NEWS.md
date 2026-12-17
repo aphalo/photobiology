@@ -16,6 +16,7 @@ consistency.
 to pull the expected number of members in the case of spectra stored in long
 form.
 * Fix bug: Bad naming of column in illuminance.source_mspct().
+* Fix bug: Error when attenpting to normalize an already normalized spectrum().
 
 # photobiology 0.14.3
 
