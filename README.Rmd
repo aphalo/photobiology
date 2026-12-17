@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
  [![CRAN version](https://www.r-pkg.org/badges/version-last-release/photobiology)](https://cran.r-project.org/package=photobiology) [![cran checks](https://badges.cranchecks.info/worst/photobiology.svg)](https://cran.r-project.org/web/checks/check_results_photobiology.html)
 [![photobiology status badge](https://aphalo.r-universe.dev/badges/photobiology)](https://aphalo.r-universe.dev/photobiology)
-[![R-CMD-check](https://github.com/aphalo/photobiology/workflows/R-CMD-check/badge.svg)](https://github.com/aphalo/photobiology/actions)
+[![R-CMD-check](https://github.com/aphalo/photobiology/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/aphalo/photobiology/actions/workflows/R-CMD-check.yaml)
 [![Documentation](https://img.shields.io/badge/documentation-photobiology-informational.svg)](https://docs.r4photobiology.info/photobiology/)
 [![doi](https://img.shields.io/badge/doi-10.32614/CRAN.package.photobiology-blue.svg)](https://doi.org/10.32614/CRAN.package.photobiology)
 <!-- badges: end -->
@@ -35,6 +35,8 @@ This package is the core of a suite of R packages for photobiological calculatio
 
 ## Examples
 
+### Individual spectra
+
 The first example shows you how to estimate solar irradiance in W/m2 under a filter. We use a measured solar spectrum and a measured filter transmission spectrum.
 
 ```{r example1, message=FALSE}
@@ -42,13 +44,22 @@ library(photobiology)
 e_irrad(sun.spct * yellow_gel.spct)
 ```
 
-The second example shows some simple astronomical calculations for the sun.
-
 ```{r example2}
-geocode <- data.frame(lon = 0, lat = 55)
-date <- lubridate::now(tzone = "UTC")
-sunrise_time(date, tz = "UTC", geocode = geocode)
-day_length(date, tz = "UTC", geocode = geocode)
+summary(sun.spct)
+```
+The third example shows how metadata are stored as attributes.
+
+```{r example3}
+str(sun.spct)
+```
+### Collections of spectra
+
+```{r example4}
+summary(sun_evening.mspct)
+```
+
+```{r, example5}
+q_irrad(sun_evening.mspct, scale.factor = 1e6, attr2tb = "when.measured")
 ```
 
 ## Installation
@@ -72,8 +83,8 @@ The two approaches above, automatically install dependencies.
 Installation of the current unstable version from GitHub:
 
 ```{r, eval=FALSE}
-# install.packages("devtools")
-devtools::install_github("aphalo/photobiology")
+# install.packages("remotes")
+remotes::install_github("aphalo/photobiology")
 ```
 
 Installation from GitHub sources does not automatically install dependencies. Once package 'photobiology' is installed, installation of the remaining or missing packages in the suite from CRAN (or by adding the repository information as above, also from R-Universe):
@@ -89,8 +100,6 @@ if (length(missing_pkgs) > 0) {
 ## Documentation
 
 HTML documentation is available at (<https://docs.r4photobiology.info/photobiology/>), including two *User Guides*.
-
-News on updates to the different packages of the 'r4photobiology' suite are regularly posted at (<https://www.r4photobiology.info/>).
 
 Two articles introduce the basic ideas behind the design of the suite and describe its use: Aphalo P. J. (2015) (<https://doi.org/10.19232/uv4pb.2015.1.14>) and Aphalo P. J. (2016) (<https://doi.org/10.19232/uv4pb.2016.1.15>).
 
