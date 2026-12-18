@@ -88,6 +88,14 @@
 #' str(is_normalized(norm_sun.spct))
 #' str(getNormalization(norm_sun.spct))
 #'
+#' norm_sun_evening.spct <- normalize(sun_evening.spct, norm = "max")
+#' str(is_normalized(norm_sun_evening.spct))
+#' str(getNormalization(norm_sun_evening.spct))
+#'
+#' norm_sun_evening.mspct <- normalize(sun_evening.mspct, norm = "max")
+#' str(is_normalized(norm_sun_evening.mspct))
+#' str(getNormalization(norm_sun_evening.mspct))
+#'
 #' @export
 #'
 #' @family rescaling functions
@@ -714,7 +722,7 @@ normalize.generic_mspct <- function(x,
 #' norm_sun.spct <- normalize(sun.spct)
 #' is_normalized(norm_sun.spct)
 #'
-#' norm_sun_evening.mspct <- normalize(sun_evening.mspct[1:3])
+#' norm_sun_evening.mspct <- normalize(sun_evening.mspct)
 #' str(is_normalized(norm_sun_evening.mspct))
 #'
 is_normalized <- function(x) {
@@ -817,7 +825,7 @@ is_normalised <- is_normalized
 #' getNormalization(T2Afr(norm_gel.spct))
 #' getNormalization(any2A(norm_gel.spct))
 #'
-#' norm_sun_evening.mspct <- normalize(sun_evening.mspct[1:3])
+#' norm_sun_evening.mspct <- normalize(sun_evening.mspct)
 #' str(is_normalized(norm_sun_evening.mspct))
 #' str(getNormalized(norm_sun_evening.mspct))
 #' str(getNormalization(norm_sun_evening.mspct))
@@ -878,9 +886,9 @@ getNormalization <- function(x) {
     if (is_normalized(x)) {
       # attribute in use >= 0.10.8
       normalization.list <- attr(x, "normalization", exact = TRUE)
-      if (is.list(normalization.list) &&
-          "norm.type" %in% names(normalization.list)) {
-        if (getMultipleWl(x) == 1L) {
+      if (is.list(normalization.list)) {
+        if (getMultipleWl(x) == 1L &&
+            "norm.type" %in% names(normalization.list)) {
           # check validity
           if (!exists("norm.range", normalization.list) &&
               exists("norm.type", normalization.list)) {
@@ -945,7 +953,7 @@ getNormalisation <- getNormalization
 #'
 #' @param x a generic_spct object.
 #' @param norm logical or numeric If \code{FALSE} or \code{0} existing
-#'   normalization metadata is is deleted from \code{x}. Otherwise, a positive
+#'   normalization metadata is deleted from \code{x}. Otherwise, a positive
 #'   numeric value is interpreted as the normalization wavelength (nm,
 #'   nanometres).
 #' @param norm.type character Type of normalization applied.
@@ -1147,7 +1155,7 @@ normalize_spct <- function(spct,
   if (!length(norm) ||
       any(is.na(norm)) ||
       norm[1] == "skip" ||
-      (norm[1] == "update" && !is_normalized(spct))) {
+      (norm[1] %in% c("update", "undo", "wipe.attrs") && !is_normalized(spct))) {
     return(spct)
   } else {
     norm <- rep_len(norm, length(col.names))
@@ -1168,9 +1176,13 @@ normalize_spct <- function(spct,
       all(required.fields %in% names(old.normalization.ls)) &&
       !any(is.na(unlist(old.normalization.ls[required.fields])))
 
-    if (!has.normalization.metadata && norm[1] %in% c("update", "undo")) {
-      warning("Normalization not updated/undone: action not supported for ",
-              "objects lacking normalization metadata.")
+    if (!has.normalization.metadata && norm[1] == "update") {
+      warning("'norm = \"update\"' ignored! Already ",
+              "normalized spectrum has incomplete normalization metadata.")
+      return(spct)
+    } else if (!has.normalization.metadata && norm[1] == "undo") {
+      warning("'norm = \"undo\"' ignored! Already ",
+              "normalized spectrum has incomplete normalization metadata.")
       return(spct)
     } else if (has.normalization.metadata) {
       if (norm[1] == "update") {

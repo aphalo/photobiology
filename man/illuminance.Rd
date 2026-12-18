@@ -5,7 +5,7 @@
 \alias{illuminance.default}
 \alias{illuminance.source_spct}
 \alias{illuminance.source_mspct}
-\title{Irradiance}
+\title{Illuminance}
 \usage{
 illuminance(spct, std, scale.factor, allow.scaled, ...)
 
@@ -89,6 +89,7 @@ Formal parameter \code{allow.scaled} is used internally for calculation
 }
 \examples{
 illuminance(sun.spct)
+illuminance(sun_evening.spct)
 illuminance(sun.daily.spct)
 illuminance(sun.daily.spct, scale.factor = "exposure")
 illuminance(sun.daily.spct, scale.factor = 1e-3)
