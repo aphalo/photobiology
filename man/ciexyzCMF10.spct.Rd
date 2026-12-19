@@ -14,7 +14,7 @@ ciexyzCMF10.spct
 A dataset containing wavelengths at a 1 nm interval (390 nm to
   830 nm) and the corresponding x, y, and z 10 degrees CMF values. Derived
   from proposed CIE 2006 standard. Original data from
-  \url{http://www.cvrl.org/} downloaded on 2014-04-29 The variables are as
+  \code{http://www.cvrl.org/} downloaded on 2014-04-29 The variables are as
   follows:
 
 \itemize{
@@ -27,14 +27,14 @@ A dataset containing wavelengths at a 1 nm interval (390 nm to
 These data are not from the official CIE on-line distribution but
   are retained for backwards compatibility. It is recommended to download
   the latest version from \url{https://cie.co.at/data-tables}.
-
-These data are not from the official CIE on-line distribution but
-  are retained for backwards compatibility. It is recommended to download
-  the latest version from \url{https://cie.co.at/data-tables}.
 }
 \examples{
 ciexyzCMF10.spct
 
+}
+\references{
+Colour and Vision Research Laboratory online data repository
+  at \code{http://www.cvrl.org/}.
 }
 \seealso{
 Other Visual response data examples:

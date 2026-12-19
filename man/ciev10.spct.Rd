@@ -13,7 +13,7 @@ ciev10.spct
 \description{
 A dataset containing wavelengths at a 1 nm interval (390 nm to
   830 nm) and the corresponding response values for a 10 degrees target.
-  Original data from \url{http://www.cvrl.org/} downloaded on 2014-04-29 The
+  Original data from \code{http://www.cvrl.org/} downloaded on 2014-04-29 The
   variables are as follows:
 
 \itemize{
@@ -23,6 +23,10 @@ A dataset containing wavelengths at a 1 nm interval (390 nm to
 \examples{
 ciev10.spct
 
+}
+\references{
+Colour and Vision Research Laboratory online data repository
+  at \code{http://www.cvrl.org/}.
 }
 \seealso{
 Other Visual response data examples:

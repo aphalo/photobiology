@@ -14,7 +14,7 @@ ciexyzCC10.spct
 A dataset containing wavelengths at a 1 nm interval (390 nm to
   830 nm) and the corresponding x, y, and z chromaticity coordinates. Derived
   from proposed CIE 2006 standard. Original data from
-  \url{http://www.cvrl.org/} downloaded on 2014-04-29 The variables are as
+  \code{http://www.cvrl.org/} downloaded on 2014-04-29 The variables are as
   follows:
 
 \itemize{
@@ -31,6 +31,10 @@ These data are not from the official CIE on-line distribution but
 \examples{
 ciexyzCC10.spct
 
+}
+\references{
+Colour and Vision Research Laboratory online data repository
+  at \code{http://www.cvrl.org/}.
 }
 \seealso{
 Other Visual response data examples:

@@ -36,7 +36,7 @@
 #' @references CIE(1932). Commission Internationale de l'Eclairage Proceedings,
 #'   1931. Cambridge: Cambridge University Press.
 #' @references Color matching functions obtained from Colour and Vision Research
-#' Laboratory online data repository at \url{http://www.cvrl.org/}.
+#' Laboratory online data repository at \code{http://www.cvrl.org/}.
 #'
 # @seealso \url{http://www.cs.rit.edu/~ncs/color/t_spectr.html}.
 #'

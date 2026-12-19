@@ -24,7 +24,7 @@ A \code{response_mspct} object containing the same data in three
 \description{
 A dataset containing wavelengths at a 1 nm interval (390 nm to
   830 nm) and the corresponding response values for a 2 degrees target.
-  Original data from \url{http://www.cvrl.org/} downloaded on 2014-04-29 The
+  Original data from \code{http://www.cvrl.org/} downloaded on 2014-04-29 The
   variables are as follows:
 }
 \details{
@@ -44,6 +44,10 @@ The missing data for z in the NIR have been filled with zeros.
 \examples{
 cone_fundamentals10.spct
 
+}
+\references{
+Colour and Vision Research Laboratory online data repository
+  at \code{http://www.cvrl.org/}.
 }
 \seealso{
 Other Visual response data examples:
