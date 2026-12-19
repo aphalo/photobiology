@@ -29,7 +29,7 @@ setNormalised(
 \item{x}{a generic_spct object.}
 
 \item{norm}{logical or numeric If \code{FALSE} or \code{0} existing
-normalization metadata is is deleted from \code{x}. Otherwise, a positive
+normalization metadata is deleted from \code{x}. Otherwise, a positive
 numeric value is interpreted as the normalization wavelength (nm,
 nanometres).}
 

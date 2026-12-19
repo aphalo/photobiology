@@ -35,7 +35,7 @@ While method \code{getNormalized()} returns in some cases numeric
 norm_sun.spct <- normalize(sun.spct)
 is_normalized(norm_sun.spct)
 
-norm_sun_evening.mspct <- normalize(sun_evening.mspct[1:3])
+norm_sun_evening.mspct <- normalize(sun_evening.mspct)
 str(is_normalized(norm_sun_evening.mspct))
 
 }

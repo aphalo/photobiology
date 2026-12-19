@@ -91,7 +91,7 @@ str(getNormalization(norm_gel.spct))
 getNormalization(T2Afr(norm_gel.spct))
 getNormalization(any2A(norm_gel.spct))
 
-norm_sun_evening.mspct <- normalize(sun_evening.mspct[1:3])
+norm_sun_evening.mspct <- normalize(sun_evening.mspct)
 str(is_normalized(norm_sun_evening.mspct))
 str(getNormalized(norm_sun_evening.mspct))
 str(getNormalization(norm_sun_evening.mspct))

@@ -326,6 +326,14 @@ norm_sun.spct <- normalize(sun.spct, norm = 500)
 str(is_normalized(norm_sun.spct))
 str(getNormalization(norm_sun.spct))
 
+norm_sun_evening.spct <- normalize(sun_evening.spct, norm = "max")
+str(is_normalized(norm_sun_evening.spct))
+str(getNormalization(norm_sun_evening.spct))
+
+norm_sun_evening.mspct <- normalize(sun_evening.mspct, norm = "max")
+str(is_normalized(norm_sun_evening.mspct))
+str(getNormalization(norm_sun_evening.mspct))
+
 norm_sun_evening.mspct <- normalize(sun_evening.mspct[1:3])
 str(is_normalized(norm_sun_evening.mspct))
 str(getNormalization(norm_sun_evening.mspct))
